@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111312">
+  <meta name="description" content="SOLOREX — independent digital design and development studio in Morocco.">
+  <title>SOLOREX® — Digital studio</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #111312;
+      --surface: #191c1a;
+      --text: #f0f0e9;
+      --muted: #9a9d97;
+      --line: rgba(240, 240, 233, .15);
+      --lime: #68ef9a;
+      --blue: #49b7ff;
+      --spider-red: #ff4d58;
+      --orange: #ff7554;
+      --page: min(1240px, calc(100% - 64px));
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Segoe UI", Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { color: inherit; font: inherit; }
+    .wrap { width: var(--page); margin-inline: auto; }
+    .topbar {
+      height: 82px;
+      display: flex;
+      align-items: center;
+      border-bottom: 1px solid var(--line);
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; }
+    .wordmark { display: inline-flex; align-items: center; gap: 1px; font-size: 19px; font-weight: 800; letter-spacing: -.08em; }
+    .spider-mark { width: 25px; height: 28px; margin: 0 3px; flex: none; overflow: visible; color: var(--spider-red); animation: spider-sway .6s ease-in-out infinite; transform-origin: 50% 15%; }
+    .spider-legs { animation: spider-legs .2s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: center; }
+    @keyframes spider-sway { 0%, 100% { transform: translateX(-3px) rotate(-20deg); } 50% { transform: translateX(3px) rotate(20deg); } }
+    @keyframes spider-legs { from { transform: rotate(-12deg); } to { transform: rotate(12deg); } }
+    .nav-links { display: flex; align-items: center; gap: 34px; }
+    .nav-links a, .availability { color: var(--muted); font-size: 12px; }
+    .nav-links a:hover { color: var(--lime); }
+    .availability { display: flex; align-items: center; gap: 8px; }
+    .availability i { width: 7px; height: 7px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 14px var(--lime); }
+    .menu { display: none; }
+
+    .hero {
+      min-height: 620px;
+      display: grid;
+      grid-template-columns: 1fr .9fr;
+      align-items: center;
+      gap: 36px;
+      padding-block: 74px 82px;
+    }
+    .hero-copy { animation: hero-enter .8s cubic-bezier(.2,.75,.25,1) both; }
+    .hero-art { animation: hero-enter .9s .12s cubic-bezier(.2,.75,.25,1) both; }
+    @keyframes hero-enter { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+    .kicker { margin: 0 0 24px; color: var(--muted); font-size: 10px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; }
+    .kicker b { color: var(--lime); font-weight: 700; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 {
+      max-width: 720px; margin-bottom: 25px; font-size: clamp(62px, 8.3vw, 116px);
+      line-height: .83; letter-spacing: -.095em; font-weight: 650;
+    }
+    h1 span { color: var(--lime); font-family: Georgia, serif; font-weight: 400; font-style: italic; }
+    .typing-line { display: block; color: var(--text); font-family: inherit; font-weight: inherit; font-style: normal; }
+    .typed-letter { display: inline-block; opacity: 0; transform: translateY(.22em); animation: letter-type .04s linear var(--type-delay) both; }
+    .typing-line .typed-letter { color: inherit; font-family: inherit; font-weight: inherit; font-style: inherit; }
+    @keyframes letter-type { to { opacity: 1; transform: translateY(0); } }
+    .hero-title-accent { background: linear-gradient(95deg, var(--blue), var(--lime)); background-clip: text; -webkit-text-fill-color: transparent; }
+    .hero-title-accent .typed-letter { background: linear-gradient(95deg, var(--blue), var(--lime)); background-clip: text; -webkit-text-fill-color: transparent; }
+    .hero-spider-wrap { width: 34px; height: 42px; display: inline-block; margin-left: 9px; color: var(--spider-red); font-size: initial; font-style: normal; letter-spacing: normal; vertical-align: middle; animation: spider-drop .9s 1.15s cubic-bezier(.2,.8,.3,1) both; }
+    .hero-spider { width: 100%; height: 100%; overflow: visible; }
+    .hero-spider-creature { animation: hero-spider-walk .75s 1.4s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: center; }
+    @keyframes spider-drop { 0% { opacity: 0; transform: translateY(-36px) rotate(12deg); } 75% { opacity: 1; transform: translateY(4px) rotate(-5deg); } 100% { opacity: 1; transform: translateY(0) rotate(0); } }
+    @keyframes hero-spider-walk { from { transform: translate(-9px, 2px) rotate(-23deg); } to { transform: translate(9px, -3px) rotate(23deg); } }
+    .hero-copy > p:not(.kicker) { max-width: 415px; margin-bottom: 32px; color: #b7bab3; font-size: 16px; line-height: 1.7; }
+    .actions { display: flex; align-items: center; gap: 25px; }
+    .button {
+      min-height: 48px; display: inline-flex; align-items: center; justify-content: center; gap: 18px;
+      padding: 0 17px; background: var(--lime); color: var(--bg); font-size: 12px; font-weight: 750;
+      transition: transform .2s, background .2s;
+    }
+    .button:hover { transform: translateY(-3px); background: white; }
+    .button span { font-size: 17px; }
+    .quiet-link { color: #bbbeb8; font-size: 12px; }
+    .quiet-link:hover { color: var(--lime); }
+
+    .hero-art { min-height: 430px; position: relative; display: grid; place-items: center; perspective: 900px; }
+    .halo { position: absolute; width: min(390px, 90%); aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 38% 34%, #68ef9a 0, #49b7ff 28%, #283820 52%, #161a17 71%); box-shadow: 0 0 90px #49b7ff22; }
+    .halo::before, .halo::after { position: absolute; inset: -14%; border: 1px solid #d3ff5538; border-radius: 50%; content: ""; transform: rotateX(68deg) rotateZ(-24deg); }
+    .halo::after { inset: -27%; transform: rotateX(68deg) rotateZ(30deg); border-color: #f0f0e925; }
+    .hero-tile {
+      position: relative; z-index: 1; width: 240px; height: 300px; padding: 19px;
+      display: flex; flex-direction: column; justify-content: space-between;
+      border: 1px solid #ffffff50; background: linear-gradient(145deg, #ffffff1a, #ffffff05);
+      backdrop-filter: blur(12px); transform: rotateY(-12deg) rotateZ(5deg);
+      box-shadow: 0 28px 80px #0008;
+    }
+    .tile-top, .tile-bottom { display: flex; justify-content: space-between; color: #e4e6df; font-size: 9px; letter-spacing: .12em; text-transform: uppercase; }
+    .tile-symbol { align-self: center; color: var(--lime); font-size: 110px; font-weight: 300; letter-spacing: -.12em; }
+    .tile-bottom { border-top: 1px solid #ffffff5c; padding-top: 12px; letter-spacing: .03em; text-transform: none; }
+    .scroll-note { position: absolute; bottom: 8px; right: 0; color: var(--muted); font-size: 9px; letter-spacing: .14em; text-transform: uppercase; }
+
+    .ticker { overflow: hidden; border-block: 1px solid var(--line); background: #171a18; }
+    .ticker-track { width: max-content; min-height: 57px; display: flex; align-items: center; gap: 28px; animation: drift 32s linear infinite; }
+    .ticker-track span { color: #d4d7cf; font-size: 10px; font-weight: 700; letter-spacing: .16em; }
+    .ticker-track b { color: var(--lime); font-size: 14px; }
+    @keyframes drift { to { transform: translateX(-50%); } }
+
+    .section { padding-block: 120px; }
+    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 32px; margin-bottom: 42px; }
+    .section-head .kicker { margin-bottom: 13px; }
+    h2 { margin-bottom: 0; font-size: clamp(38px, 5vw, 66px); line-height: .98; letter-spacing: -.07em; font-weight: 600; }
+    h2 em { color: var(--lime); font-family: Georgia, serif; font-weight: 400; }
+    .project-area { display: grid; grid-template-columns: 1.15fr .85fr; gap: 50px; align-items: center; }
+    .project-stage { min-height: 400px; position: relative; overflow: hidden; display: grid; place-items: center; background: #191d1b; border: 1px solid var(--line); }
+    .project-stage::before, .project-stage::after { position: absolute; width: 380px; height: 380px; border: 1px solid #ffffff10; border-radius: 50%; content: ""; }
+    .project-stage::after { width: 275px; height: 275px; }
+    .project-art { position: relative; width: 67%; aspect-ratio: 1.25; display: grid; place-items: center; overflow: hidden; transition: background .35s; }
+    .project-art::before { position: absolute; width: 74%; aspect-ratio: 1; border: 1px solid #ffffff78; border-radius: 50%; content: ""; transform: rotateX(67deg) rotateZ(-23deg); }
+    .project-art::after { position: absolute; width: 53%; aspect-ratio: 1; border: 1px solid #ffffff55; border-radius: 50%; content: ""; transform: rotateX(67deg) rotateZ(36deg); }
+    .project-glyph { position: relative; z-index: 1; color: #111; font-size: clamp(60px, 10vw, 130px); font-weight: 700; letter-spacing: -.12em; }
+    .project-art[data-theme="lime"] { background: linear-gradient(140deg, #d6ff5e, #769530); }
+    .project-art[data-theme="coral"] { background: linear-gradient(140deg, #ff8765, #733c3b); }
+    .project-art[data-theme="blue"] { background: linear-gradient(140deg, #7a9aff, #333c78); }
+    .project-art[data-theme="violet"] { background: linear-gradient(140deg, #c49bff, #594177); }
+    .project-art[data-theme="sand"] { background: linear-gradient(140deg, #e5cfa5, #6b5340); }
+    .project-art[data-theme="mint"] { background: linear-gradient(140deg, #71d5b3, #235c54); }
+    .project-info { padding-right: 6%; }
+    .project-type { margin-bottom: 13px; color: var(--lime); font-size: 10px; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; }
+    .project-info h3 { margin-bottom: 15px; font-size: clamp(32px, 4vw, 48px); letter-spacing: -.07em; font-weight: 600; }
+    .project-description { min-height: 72px; max-width: 380px; margin-bottom: 25px; color: #a9ada6; font-size: 14px; line-height: 1.7; }
+    .project-tools { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 33px; }
+    .project-tools span { padding: 7px 10px; border: 1px solid var(--line); color: #c1c4bd; font-size: 9px; }
+    .project-controls { display: flex; align-items: center; gap: 10px; }
+    .project-controls button { width: 42px; height: 42px; border: 1px solid var(--line); background: transparent; cursor: pointer; transition: color .2s, border-color .2s; }
+    .project-controls button:hover { color: var(--lime); border-color: var(--lime); }
+    .project-count { margin-left: 8px; color: var(--muted); font-size: 10px; letter-spacing: .1em; }
+    .project-count strong { color: var(--text); }
+
+    .about { border-top: 1px solid var(--line); }
+    .about-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 70px; }
+    .about-copy { max-width: 660px; color: #b4b8b0; font-size: 17px; line-height: 1.8; }
+    .about-copy p:last-child { margin-bottom: 0; }
+    .services-list { margin-top: 50px; border-top: 1px solid var(--line); }
+    .service { display: grid; grid-template-columns: 55px 1fr 30px; gap: 18px; align-items: start; padding: 24px 0; border-bottom: 1px solid var(--line); }
+    .service small { padding-top: 5px; color: var(--lime); font-size: 10px; }
+    .service h3 { margin-bottom: 7px; font-size: 19px; font-weight: 550; letter-spacing: -.03em; }
+    .service p { max-width: 500px; margin: 0; color: var(--muted); font-size: 12px; line-height: 1.65; }
+    .service > span { color: var(--muted); }
+
+    .contact { padding-block: 95px 115px; border-top: 1px solid var(--line); }
+    .contact-row { display: flex; align-items: end; justify-content: space-between; gap: 30px; margin-bottom: 45px; }
+    .contact h2 { max-width: 700px; font-size: clamp(54px, 9vw, 112px); }
+    .contact-row > p { max-width: 250px; margin: 0 0 8px; color: var(--muted); font-size: 13px; line-height: 1.7; }
+    .contact-list { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); }
+    .contact-card { min-height: 132px; position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 18px; padding: 20px 20px 20px 0; border-bottom: 1px solid var(--line); }
+    .contact-card + .contact-card { padding-left: 20px; border-left: 1px solid var(--line); }
+    .contact-card small { color: var(--muted); font-size: 9px; letter-spacing: .13em; text-transform: uppercase; }
+    .contact-card strong { padding-right: 22px; font-size: clamp(14px, 1.5vw, 18px); font-weight: 550; overflow-wrap: anywhere; }
+    .contact-card > span { position: absolute; right: 12px; bottom: 20px; color: var(--lime); }
+    .contact-actions { display: flex; gap: 16px; }
+    .contact-actions a { color: var(--lime); font-size: 10px; }
+    .contact-actions a:hover { color: white; }
+    .contact-card:hover strong { color: var(--lime); }
+    footer { border-top: 1px solid var(--line); }
+    .footer-row { min-height: 82px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .footer-row p { margin: 0; color: var(--muted); font-size: 10px; }
+    .footer-links { display: flex; gap: 20px; color: #c3c6bf; font-size: 10px; }
+    .footer-links a:hover { color: var(--lime); }
+
+    @media (max-width: 800px) {
+      :root { --page: calc(100% - 40px); }
+      .topbar { height: 70px; }
+      .availability { display: none; }
+      .nav-links { gap: 20px; }
+      .hero { min-height: auto; grid-template-columns: 1fr; gap: 15px; padding-block: 78px 50px; }
+      .hero-art { min-height: 360px; }
+      .halo { width: 310px; }
+      .hero-tile { width: 205px; height: 255px; }
+      .tile-symbol { font-size: 90px; }
+      .scroll-note { right: 2px; bottom: 0; }
+      .section { padding-block: 85px; }
+      .project-area { grid-template-columns: 1fr; gap: 28px; }
+      .project-stage { min-height: 350px; }
+      .project-art { width: 58%; }
+      .project-info { padding-right: 0; }
+      .about-grid { grid-template-columns: 1fr; gap: 30px; }
+      .contact-row { align-items: start; flex-direction: column; }
+      .contact-row > p { max-width: 380px; }
+      .contact-list { grid-template-columns: 1fr; }
+      .contact-card, .contact-card + .contact-card { min-height: 100px; padding: 16px 30px 16px 0; border-left: 0; }
+      .contact-card > span { right: 0; bottom: 18px; }
+    }
+    @media (max-width: 540px) {
+      :root { --page: calc(100% - 32px); }
+      .topbar { height: 64px; }
+      .nav-links {
+        display: none; position: absolute; z-index: 5; top: 63px; left: 0; right: 0;
+        padding: 22px 16px; background: var(--surface); border-bottom: 1px solid var(--line);
+      }
+      .nav-links.open { display: flex; flex-direction: column; align-items: flex-start; }
+      .menu { width: 38px; height: 38px; display: grid; place-content: center; gap: 5px; border: 1px solid var(--line); background: transparent; }
+      .menu span { width: 16px; height: 1px; background: var(--text); }
+      h1 { font-size: clamp(60px, 17vw, 86px); }
+      .hero { padding-top: 65px; }
+      .hero-copy > p:not(.kicker) { font-size: 14px; }
+      .actions { gap: 16px; }
+      .hero-art { min-height: 320px; }
+      .halo { width: 260px; }
+      .hero-tile { width: 185px; height: 230px; }
+      .tile-symbol { font-size: 78px; }
+      .section { padding-block: 70px; }
+      .section-head { align-items: start; flex-direction: column; margin-bottom: 27px; }
+      .project-stage { min-height: 270px; }
+      .project-art { width: 70%; }
+      .project-description { min-height: 0; }
+      .service { grid-template-columns: 34px 1fr 20px; gap: 10px; }
+      .contact { padding-block: 72px; }
+      .footer-row { align-items: flex-start; flex-direction: column; justify-content: center; padding-block: 20px; }
+      .footer-links { flex-wrap: wrap; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="nav wrap">
+      <a class="wordmark" href="#home" aria-label="SOLOREX home">
+        <span>SOLO</span>
+        <svg class="spider-mark" viewBox="0 0 32 34" aria-hidden="true">
+          <path d="M16 0v7" fill="none" stroke="currentColor" stroke-width="1.5"/>
+          <g class="spider-legs" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7">
+            <path d="M13 12 8 9 3 11M12 15 6 14 2 17M12 19 6 20 3 24M13 22 9 27 5 30M19 12l5-3 5 2M20 15l6-1 4 3M20 19l6 1 3 4M19 22l4 5 4 3"/>
+          </g>
+          <circle cx="16" cy="10" r="3" fill="currentColor"/>
+          <ellipse cx="16" cy="19" rx="4.6" ry="6.4" fill="currentColor"/>
+        </svg>
+        <span>REX</span><span style="color:var(--lime)">®</span>
+      </a>
+      <nav class="nav-links" id="nav-links" aria-label="Main navigation">
+        <a href="#work">Work</a>
+        <a href="#studio">Studio</a>
+        <a href="#services">Services</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <span class="availability"><i></i> Available for projects</span>
+      <button class="menu" type="button" aria-label="Toggle navigation" aria-expanded="false"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero wrap" id="home">
+      <div class="hero-copy">
+        <p class="kicker"><b>Independent digital studio</b> · Morocco</p>
+        <h1 aria-label="Make it mean more.">
+          <span class="typing-line" aria-hidden="true">Make it</span>
+          <span class="typing-line" aria-hidden="true">mean <span class="hero-title-accent">more.</span><span class="hero-spider-wrap"><svg class="hero-spider" viewBox="0 0 32 42">
+          <path d="M16 0v9" fill="none" stroke="currentColor" stroke-width="1.5"/>
+          <g class="hero-spider-creature">
+            <g class="spider-legs" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7">
+              <path d="M13 14 8 11 3 13M12 17 6 16 2 19M12 21 6 22 3 26M13 24 9 29 5 32M19 14l5-3 5 2M20 17l6-1 4 3M20 21l6 1 3 4M19 24l4 5 4 3"/>
+            </g>
+            <circle cx="16" cy="12" r="3" fill="currentColor"/>
+            <ellipse cx="16" cy="21" rx="4.6" ry="6.4" fill="currentColor"/>
+          </g>
+        </svg></span></span>
+        </h1>
+        <p>We turn ambitious ideas into clear, memorable digital experiences — built with purpose, made to move.</p>
+        <div class="actions">
+          <a class="button" href="#work">Explore selected work <span>↗</span></a>
+          <a class="quiet-link" href="#studio">Meet the studio ↓</a>
+        </div>
+      </div>
+      <div class="hero-art" aria-label="Abstract orbiting SOLOREX artwork">
+        <div class="halo"></div>
+        <div class="hero-tile">
+          <div class="tile-top"><span>Independent</span><span>01 — 06</span></div>
+          <strong class="tile-symbol">S.</strong>
+          <div class="tile-bottom"><i>Ideas into impact</i><i>2026</i></div>
+        </div>
+        <span class="scroll-note">Scroll to explore ↓</span>
+      </div>
+    </section>
+
+    <div class="ticker" aria-label="Studio capabilities">
+      <div class="ticker-track" aria-hidden="true">
+        <span>BRAND SYSTEMS</span><b>✳</b><span>DIGITAL PRODUCTS</span><b>✳</b><span>WEB EXPERIENCES</span><b>✳</b><span>CREATIVE DEVELOPMENT</span><b>✳</b><span>BRAND SYSTEMS</span><b>✳</b><span>DIGITAL PRODUCTS</span><b>✳</b><span>WEB EXPERIENCES</span><b>✳</b><span>CREATIVE DEVELOPMENT</span><b>✳</b>
+      </div>
+    </div>
+
+    <section class="section wrap" id="work">
+      <div class="section-head">
+        <div><p class="kicker">01 / Selected work</p><h2>Small orbit.<br><em>Big ideas.</em></h2></div>
+        <p class="quiet-link">A few concepts from the SOLOREX studio</p>
+      </div>
+      <div class="project-area">
+        <div class="project-stage" aria-label="Selected project artwork">
+          <div class="project-art" id="project-art" data-theme="lime"><span class="project-glyph" id="project-glyph">M</span></div>
+        </div>
+        <div class="project-info" aria-live="polite">
+          <p class="project-type" id="project-type">Identity · Concept</p>
+          <h3 id="project-title">Morrow</h3>
+          <p class="project-description" id="project-description">A fresh visual world for a next-generation wellness brand, designed to feel optimistic, human and unmistakably its own.</p>
+          <div class="project-tools" id="project-tools"><span>Brand identity</span><span>Art direction</span></div>
+          <div class="project-controls">
+            <button type="button" id="project-prev" aria-label="Previous project">←</button>
+            <button type="button" id="project-next" aria-label="Next project">→</button>
+            <span class="project-count"><strong id="project-index">01</strong> / <span id="project-total">06</span></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section about" id="studio">
+      <div class="about-grid wrap">
+        <div><p class="kicker">02 / The studio</p><h2>Clarity is a<br><em>superpower.</em></h2></div>
+        <div class="about-copy">
+          <p>I'm Soulaimane Ait Taleb, the independent creator behind SOLOREX. I bring strategy, design and technology together to make useful ideas feel distinctive.</p>
+          <p>From the first sketch to the final interaction, every detail has a job: make the idea easier to understand, easier to use and harder to forget.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap" id="services">
+      <div class="section-head">
+        <div><p class="kicker">03 / What we do</p><h2>Good thinking.<br><em>Great making.</em></h2></div>
+      </div>
+      <div class="services-list">
+        <article class="service"><small>01</small><div><h3>Brand &amp; direction</h3><p>Positioning, identity systems and art direction that help people recognise what makes you different.</p></div><span>↗</span></article>
+        <article class="service"><small>02</small><div><h3>Web &amp; digital</h3><p>Responsive websites and digital products designed around real people and built to perform.</p></div><span>↗</span></article>
+        <article class="service"><small>03</small><div><h3>Creative development</h3><p>Thoughtful front-end craft, motion and interactions that bring a visual idea to life.</p></div><span>↗</span></article>
+      </div>
+    </section>
+
+    <section class="contact wrap" id="contact">
+      <p class="kicker">04 / Get in touch</p>
+      <div class="contact-row">
+        <h2>Let's make<br><em>something matter.</em></h2>
+        <p>Have an idea or a project in mind? Choose the way that works best for you.</p>
+      </div>
+      <div class="contact-list">
+        <div class="contact-card">
+          <small>Phone &amp; WhatsApp</small>
+          <strong>+212 694 947 958</strong>
+          <div class="contact-actions">
+            <a href="tel:+212694947958">Call ↗</a>
+            <a href="https://wa.me/212694947958" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a>
+          </div>
+        </div>
+        <a class="contact-card" href="mailto:ivivibjghhghb84@gmail.com">
+          <small>Email</small>
+          <strong>ivivibjghhghb84@gmail.com</strong>
+          <span>↗</span>
+        </a>
+        <a class="contact-card" href="https://instagram.com/____soula____ait" target="_blank" rel="noopener noreferrer">
+          <small>Instagram</small>
+          <strong>@____soula____ait</strong>
+          <span>↗</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-row wrap">
+      <a class="wordmark" href="#home" aria-label="SOLOREX home">
+        <span>SOLO</span>
+        <svg class="spider-mark" viewBox="0 0 32 34" aria-hidden="true">
+          <path d="M16 0v7" fill="none" stroke="currentColor" stroke-width="1.5"/>
+          <g class="spider-legs" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7">
+            <path d="M13 12 8 9 3 11M12 15 6 14 2 17M12 19 6 20 3 24M13 22 9 27 5 30M19 12l5-3 5 2M20 15l6-1 4 3M20 19l6 1 3 4M19 22l4 5 4 3"/>
+          </g>
+          <circle cx="16" cy="10" r="3" fill="currentColor"/>
+          <ellipse cx="16" cy="19" rx="4.6" ry="6.4" fill="currentColor"/>
+        </svg>
+        <span>REX</span><span style="color:var(--lime)">®</span>
+      </a>
+      <p>Soulaimane Ait Taleb · Morocco</p>
+      <div class="footer-links"><a href="#work">Work</a><a href="#studio">Studio</a><a href="#contact">Contact</a><a href="https://instagram.com/____soula____ait" target="_blank" rel="noopener noreferrer">Instagram ↗</a></div>
+      <p>© <span id="year"></span> SOLOREX</p>
+    </div>
+  </footer>
+
+  <script>
+    const projects = [
+      { title: "Morrow", glyph: "M", type: "Identity · Concept", theme: "lime", description: "A fresh visual world for a next-generation wellness brand, designed to feel optimistic, human and unmistakably its own.", tags: ["Brand identity", "Art direction"] },
+      { title: "Forma", glyph: "F", type: "Digital · Concept", theme: "coral", description: "A considered digital storefront for independent makers, bringing thoughtful objects and the people behind them together.", tags: ["Web design", "E-commerce"] },
+      { title: "Noura", glyph: "N", type: "Hospitality · Concept", theme: "sand", description: "A warm, contemporary identity for a neighbourhood table inspired by Moroccan ingredients and generous hospitality.", tags: ["Identity", "Digital experience"] },
+      { title: "Fieldnotes", glyph: "F.", type: "Product · Concept", theme: "blue", description: "A calm planning tool that gives creative teams a clearer view of their days, their work and what matters next.", tags: ["Product design", "Prototyping"] },
+      { title: "Serein", glyph: "S", type: "Lifestyle · Concept", theme: "violet", description: "A confident identity and online experience for a modern self-care label with a softer take on everyday rituals.", tags: ["Brand system", "Web design"] },
+      { title: "Tandem", glyph: "T", type: "Platform · Concept", theme: "mint", description: "A friendly digital hub connecting local founders with the resources and community to take their next step.", tags: ["UX / UI", "Development"] }
+    ];
+    let activeProject = 0;
+    const projectArt = document.querySelector("#project-art");
+    const projectGlyph = document.querySelector("#project-glyph");
+    const projectTitle = document.querySelector("#project-title");
+    const projectType = document.querySelector("#project-type");
+    const projectDescription = document.querySelector("#project-description");
+    const projectTools = document.querySelector("#project-tools");
+
+    function showProject(index) {
+      activeProject = (index + projects.length) % projects.length;
+      const project = projects[activeProject];
+      projectArt.dataset.theme = project.theme;
+      projectGlyph.textContent = project.glyph;
+      projectTitle.textContent = project.title;
+      projectType.textContent = project.type;
+      projectDescription.textContent = project.description;
+      projectTools.replaceChildren(...project.tags.map((tag) => {
+        const element = document.createElement("span");
+        element.textContent = tag;
+        return element;
+      }));
+      document.querySelector("#project-index").textContent = String(activeProject + 1).padStart(2, "0");
+    }
+
+    document.querySelector("#project-prev").addEventListener("click", () => showProject(activeProject - 1));
+    document.querySelector("#project-next").addEventListener("click", () => showProject(activeProject + 1));
+    document.addEventListener("keydown", (event) => {
+      if (event.altKey || event.ctrlKey || event.metaKey || event.target.matches("input, textarea, select, button, a")) return;
+      if (event.key === "ArrowLeft") showProject(activeProject - 1);
+      if (event.key === "ArrowRight") showProject(activeProject + 1);
+    });
+
+    const menuButton = document.querySelector(".menu");
+    const navLinks = document.querySelector(".nav-links");
+    let titleDelay = 0;
+    document.querySelectorAll(".typing-line").forEach((line) => {
+      const walker = document.createTreeWalker(line, NodeFilter.SHOW_TEXT);
+      const textNodes = [];
+      while (walker.nextNode()) textNodes.push(walker.currentNode);
+      textNodes.forEach((textNode) => {
+        const fragment = document.createDocumentFragment();
+        for (const character of textNode.textContent) {
+          if (/\s/.test(character)) {
+            fragment.append(document.createTextNode(character));
+            continue;
+          }
+          const letter = document.createElement("span");
+          letter.className = "typed-letter";
+          letter.style.setProperty("--type-delay", `${titleDelay}s`);
+          letter.textContent = character;
+          fragment.append(letter);
+          titleDelay += 0.065;
+        }
+        textNode.replaceWith(fragment);
+      });
+    });
+    menuButton.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
+      menuButton.setAttribute("aria-expanded", String(isOpen));
+    });
+    navLinks.addEventListener("click", (event) => {
+      if (!event.target.closest("a")) return;
+      navLinks.classList.remove("open");
+      menuButton.setAttribute("aria-expanded", "false");
+    });
+    document.querySelector("#year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
